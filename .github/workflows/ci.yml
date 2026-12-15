@@ -19,7 +19,13 @@ jobs:
       - name: API-тесты (Playwright)
         run: npm run test:api
       - name: Postman-коллекция (Newman)
-        run: npm run test:postman
+        run: |
+          node server.js &
+          for i in {1..30}; do
+            curl -sf http://localhost:3000/api/health > /dev/null && break
+            sleep 0.5
+          done
+          npm run test:postman
       - name: HTML-отчёт Playwright
         if: always()
         uses: actions/upload-artifact@v4
