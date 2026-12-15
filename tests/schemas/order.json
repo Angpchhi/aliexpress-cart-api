@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "required": ["order"],
+  "additionalProperties": false,
+  "properties": {
+    "order": {
+      "type": "object",
+      "required": ["number", "status", "trackingNumber", "items", "total", "createdAt"],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "string", "pattern": "^ORD-" },
+        "status": { "type": "string" },
+        "trackingNumber": { "type": ["string", "null"] },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string" }
+      }
+    }
+  }
+}

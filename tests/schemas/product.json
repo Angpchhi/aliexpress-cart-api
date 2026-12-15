@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": ["id", "title", "price", "stock", "seller", "variants"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "integer" },
+    "title": { "type": "string" },
+    "price": { "type": "number" },
+    "stock": { "type": "integer" },
+    "seller": { "type": "string" },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["skuId", "name"],
+        "additionalProperties": false,
+        "properties": { "skuId": { "type": "string" }, "name": { "type": "string" } }
+      }
+    }
+  }
+}

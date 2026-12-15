@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": ["items", "subtotal", "coupon", "discount", "total"],
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["productId", "skuId", "title", "price", "quantity", "sum"],
+        "additionalProperties": false,
+        "properties": {
+          "productId": { "type": "integer" },
+          "skuId": { "type": "string" },
+          "title": { "type": "string" },
+          "price": { "type": "number" },
+          "quantity": { "type": "integer" },
+          "sum": { "type": "number" }
+        }
+      }
+    },
+    "subtotal": { "type": "number" },
+    "coupon": { "type": ["string", "null"] },
+    "discount": { "type": "number" },
+    "total": { "type": "number" }
+  }
+}

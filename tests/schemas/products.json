@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["count", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "count": { "type": "integer" },
+    "items": { "type": "array" }
+  }
+}

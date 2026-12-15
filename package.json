@@ -1,0 +1,17 @@
+{
+  "name": "aliexpress-cart-api",
+  "version": "1.0.0",
+  "description": "Локальный стенд «Корзина маркетплейса» и API-тесты к ЛР4 (модель корзины AliExpress)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test:api": "playwright test",
+    "test:postman": "newman run postman/aliexpress-cart.postman_collection.json --reporters cli"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "ajv": "^8.17.1",
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
